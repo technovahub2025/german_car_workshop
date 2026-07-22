@@ -1,4 +1,5 @@
 ﻿import './App.css'
+import { useState } from 'react'
 import decorativeTire from './assets/Screenshot 2026-03-27 155713.png'
 
 const services = [
@@ -113,6 +114,36 @@ const heroSlides = [
 ]
 
 function App() {
+  const [issueWidgetOpen, setIssueWidgetOpen] = useState(false)
+  const [issueSubmitted, setIssueSubmitted] = useState(false)
+  const [issueForm, setIssueForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    issue: '',
+  })
+
+  const handleIssueChange = (event) => {
+    const { name, value } = event.target
+
+    setIssueForm((current) => ({
+      ...current,
+      [name]: value,
+    }))
+  }
+
+  const handleIssueSubmit = (event) => {
+    event.preventDefault()
+
+    setIssueSubmitted(true)
+    setIssueForm({
+      name: '',
+      email: '',
+      phone: '',
+      issue: '',
+    })
+  }
+
   return (
     <>
       <header className="hero-section" id="start">
@@ -453,6 +484,100 @@ function App() {
           <small>© {new Date().getFullYear()} AutoWerk Berlin. Alle Rechte vorbehalten.</small>
         </div>
       </footer>
+
+      <div className="issue-widget">
+        {issueWidgetOpen ? (
+          <div className="issue-panel shadow-lg" id="issue-panel">
+            <div className="issue-panel-header">
+              <div>
+                <p className="issue-kicker mb-1">Issue melden</p>
+                <h5 className="mb-0">Problem direkt an uns senden</h5>
+              </div>
+              <button
+                type="button"
+                className="issue-close btn btn-sm btn-light"
+                onClick={() => setIssueWidgetOpen(false)}
+                aria-label="Issue-Formular schliessen"
+              >
+                <i className="bi bi-x-lg" />
+              </button>
+            </div>
+
+            <form className="issue-form" onSubmit={handleIssueSubmit}>
+              <div className="mb-3">
+                <label className="form-label">Name</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  name="name"
+                  value={issueForm.name}
+                  onChange={handleIssueChange}
+                  placeholder="Ihr Name"
+                  required
+                />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">E-Mail</label>
+                <input
+                  type="email"
+                  className="form-control"
+                  name="email"
+                  value={issueForm.email}
+                  onChange={handleIssueChange}
+                  placeholder="name@email.de"
+                  required
+                />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Telefon</label>
+                <input
+                  type="tel"
+                  className="form-control"
+                  name="phone"
+                  value={issueForm.phone}
+                  onChange={handleIssueChange}
+                  placeholder="+49 ..."
+                  required
+                />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Issue</label>
+                <textarea
+                  className="form-control"
+                  name="issue"
+                  rows="4"
+                  value={issueForm.issue}
+                  onChange={handleIssueChange}
+                  placeholder="Beschreiben Sie Ihr Anliegen"
+                  required
+                />
+              </div>
+              {issueSubmitted ? (
+                <div className="issue-success mb-3">
+                  Danke. Ihre Anfrage wurde vorbereitet und kann jetzt von unserem Team bearbeitet werden.
+                </div>
+              ) : null}
+              <button type="submit" className="btn btn-cta w-100">
+                Issue senden
+              </button>
+            </form>
+          </div>
+        ) : null}
+
+        <button
+          type="button"
+          className="issue-launcher btn btn-cta shadow"
+          onClick={() => {
+            setIssueSubmitted(false)
+            setIssueWidgetOpen((current) => !current)
+          }}
+          aria-expanded={issueWidgetOpen}
+          aria-controls="issue-panel"
+        >
+          <i className="bi bi-chat-dots-fill me-2" />
+          Issue
+        </button>
+      </div>
     </>
   )
 }
