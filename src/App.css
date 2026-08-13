@@ -4,8 +4,8 @@
   --ink: #0f1720;
   --steel: #2f3d4c;
   --smoke: #f3f6f9;
-  --signal: #f25f29;
-  --signal-dark: #d84b18;
+  --signal: #f22929;
+  --signal-dark: #e61a1a;
   --ice: #d7e2ee;
 }
 
@@ -321,7 +321,7 @@ h6,
   position: absolute;
   left: -26px;
   bottom: -28px;
-  background: #f04724;
+  background: #df1912;
   color: #fff;
   min-width: 170px;
   padding: 1rem 1.1rem;
@@ -449,8 +449,8 @@ h6,
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 30% 30%, #ff865b 0%, #f25f29 38%, #b53a14 100%);
-  border: 1px solid rgba(255, 171, 138, 0.75);
+  background: radial-gradient(circle at 30% 30%, #ff865b 0%, #e61a1a 38%, #b53a14 100%);
+  border: 1px solid rgba(241, 31, 24, 0.75);
   box-shadow:
     0 10px 20px rgba(6, 12, 18, 0.4),
     0 0 0 8px rgba(242, 95, 41, 0.14);
